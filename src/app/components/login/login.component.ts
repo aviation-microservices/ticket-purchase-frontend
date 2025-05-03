@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import {Router} from '@angular/router';
 import {FormsModule} from '@angular/forms';
+import {AuthService} from '../../service/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -16,17 +17,15 @@ export class LoginComponent {
   password: string = '';
   error: string = '';
 
-  constructor(private router: Router) {
+  constructor(private auth: AuthService, private router: Router) {
   }
 
   logIn(){
     // todo: api call
-    if(this.email === 'user' && this.password === 'password'){
-      // todo: start session
+    const success = this.auth.logIn(this.email, this.password);
+    if (success) {
       this.router.navigate(['/home']);
-      console.log(`User ${this.email} logged in`);
-    }
-    else{
+    } else {
       this.error = 'Invalid email or password';
     }
   }

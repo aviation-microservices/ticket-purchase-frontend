@@ -12,8 +12,15 @@
     <li class="nav-item">
       <a class="nav-link" [routerLink]="['/smth']" routerLinkActive="active">Link</a>
     </li>
-    <li class="nav-item">
-      <a class="nav-link" [routerLink]="['/login']" routerLinkActive="active">Log in</a>
-    </li>
+    @if(!isLoggedIn()){
+      <li class="nav-item">
+        <a class="nav-link" [routerLink]="['/login']" routerLinkActive="active">Log in</a>
+      </li>
+    }
+    @if(isLoggedIn()){
+      <li class="nav-item">
+        <a class="nav-link" (click)="logOut()" style="cursor: pointer">Log out</a>
+      </li>
+    }
   </ul>
 </nav>
