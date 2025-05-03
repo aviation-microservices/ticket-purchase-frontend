@@ -1,0 +1,19 @@
+<nav class="bg-light border-bottom shadow-sm">
+  <ul class="nav nav-pills nav-fill px-3 py-2">
+    <li class="nav-item">
+      <a class="nav-link d-flex justify-content-center align-items-center gap-2"
+         [routerLink]="['/']"
+         routerLinkActive="active">
+         <!--[routerLinkActiveOptions]="{ exact: true }"-->
+        <fa-icon [icon]="faHome"></fa-icon>
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" [routerLink]="['/smth']" routerLinkActive="active">Link</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" [routerLink]="['/login']" routerLinkActive="active">Log in</a>
+    </li>
+  </ul>
+</nav>
