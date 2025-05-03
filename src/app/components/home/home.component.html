@@ -1,2 +1,3 @@
 <app-searchbar (search)="onSearch($event)"></app-searchbar>
-<app-flight-results [flights]="flights"></app-flight-results>
+<app-flight-results [flights]="flights" (selectFlight)="onFlightSelect($event)"></app-flight-results>
+<app-flight-details [flight]="selectedFlight"></app-flight-details>

@@ -2,7 +2,7 @@
 <div class="row">
   @for (flight of flights; track flight.flightId) {
     <div class="col-md-6 mb-3">
-      <div class="card shadow-sm">
+      <div class="card shadow-sm" (click)="onSelect(flight)" style="cursor: pointer;">
         <div class="card-body">
           <h5 class="card-title">{{ flight.departureAirport }} → {{ flight.arrivalAirport }}</h5>
           <p class="card-text">
@@ -15,6 +15,4 @@
   }
 </div>
 }
-<!--} @else {-->
-<!--<p class="text-muted">No flights found.</p>-->
-<!--}-->
+

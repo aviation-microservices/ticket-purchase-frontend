@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {Flight} from '../../model/flight';
 import {SearchbarComponent} from '../searchbar/searchbar.component';
 
@@ -13,4 +13,9 @@ import {SearchbarComponent} from '../searchbar/searchbar.component';
 })
 export class FlightResultsComponent {
   @Input() flights: Flight[] = [];
+  @Output() selectFlight = new EventEmitter<any>();
+
+  onSelect(flight: any){
+    this.selectFlight.emit(flight);
+  }
 }
