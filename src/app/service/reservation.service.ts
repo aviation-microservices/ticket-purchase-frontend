@@ -19,6 +19,28 @@ export class ReservationService {
     console.log('Reservation started for flight ', flight.flightId);
   }
 
+  assignRandomSeatForPassenger(rows: number = 20, seatsPerRow: string[] = ['A', 'B', 'C', 'D', 'E', 'F']) {
+    const totalPossible = rows * seatsPerRow.length;
+
+    if (this.selectedSeats.length >= totalPossible) {
+      console.log('Not enough seats available');
+      return;
+    }
+
+    const generateSeat = () => {
+      const row = Math.floor(Math.random() * rows) + 1;
+      const seat = seatsPerRow[Math.floor(Math.random() * seatsPerRow.length)];
+      return `${row}${seat}`;
+    };
+
+    let newSeat: string;
+    do {
+      newSeat = generateSeat();
+    } while (this.selectedSeats.includes(newSeat));
+
+    this.selectedSeats.push(newSeat);
+  }
+
   addSeat(seat: string) {
     if (!this.selectedSeats.includes(seat)) {
       this.selectedSeats.push(seat);
@@ -40,11 +62,13 @@ export class ReservationService {
     }
     // todo: api call
     this.passengers.push(newPassenger);
+    this.assignRandomSeatForPassenger();
   }
 
   removePassenger(passenger: { passengerId: string; firstName: string; lastName: string; dateOfBirth: string }){
     // todo: api call
     this.passengers = this.passengers.filter(p => p !== passenger);
+    this.selectedSeats.pop();
     console.log('Removed passenger ', passenger.passengerId, 'from reservation')
   }
 

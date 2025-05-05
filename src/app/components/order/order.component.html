@@ -18,11 +18,11 @@
   </ul>
 
   <h5>Seats</h5>
-<!--  <ul class="list-group mb-3">-->
-<!--    @for (s of reservation.seats) {-->
-<!--      <li class="list-group-item">{{ s }}</li>-->
-<!--    }-->
-<!--  </ul>-->
+  <ul class="list-group mb-3">
+    @for (s of orderService.reservation.seats; track s) {
+      <li class="list-group-item">{{ s }}</li>
+    }
+  </ul>
   <h6>Total price <strong>{{orderService.price}} PLN</strong></h6>
 
 
