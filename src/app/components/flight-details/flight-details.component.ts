@@ -22,7 +22,7 @@ export class FlightDetailsComponent {
   }
 
   goToReservation(flight: any){
-  this.reservationService.startReservation(this.flight);
+    this.reservationService.startReservation(this.flight);
     this.router.navigate(['/reservation']);
   }
 }
