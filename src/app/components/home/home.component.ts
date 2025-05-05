@@ -37,7 +37,7 @@ export class HomeComponent {
   }
 
   onFlightSelect(flight: any){
-    console.log(this.selectedFlight);
     this.selectedFlight = flight;
+    console.log(this.selectedFlight);
   }
 }

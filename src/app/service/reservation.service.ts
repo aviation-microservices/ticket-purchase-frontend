@@ -16,6 +16,7 @@ export class ReservationService {
     this.selectedFlight = flight;
     this.selectedSeats = [];
     this.passengers = [];
+    console.log('Reservation started for flight ', flight.flightId);
   }
 
   addSeat(seat: string) {
@@ -44,6 +45,7 @@ export class ReservationService {
   removePassenger(passenger: { passengerId: string; firstName: string; lastName: string; dateOfBirth: string }){
     // todo: api call
     this.passengers = this.passengers.filter(p => p !== passenger);
+    console.log('Removed passenger ', passenger.passengerId, 'from reservation')
   }
 
   getReservation() {
@@ -55,7 +57,9 @@ export class ReservationService {
   }
 
   confirmReservation(){
+    const guid = uuidv4();
     // todo: api call
+    console.log('Reservation', guid, ' for flight ',this.selectedFlight.flightId, ' confirmed');
   }
 
   reset() {

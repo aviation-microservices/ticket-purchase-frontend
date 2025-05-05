@@ -18,7 +18,7 @@ export class ReservationComponent {
   confirmReservation(){
     const reservation = this.reservationService.getReservation();
     this.reservationService.confirmReservation();
-    console.log('Reservation confirmed: ', reservation);
+    console.log('Reservation ', reservation, ' confirmed');
     this.reservationService.reset();
   }
 }

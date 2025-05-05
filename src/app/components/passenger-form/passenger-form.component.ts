@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import {ReservationService} from '../../service/reservation.service';
 import {FormsModule} from '@angular/forms';
+import {Passenger} from '../../model/passenger';
 
 @Component({
   selector: 'app-passenger-form',
@@ -35,11 +36,14 @@ export class PassengerFormComponent {
 
   addPassenger(){
     if (this.firstName && this.lastName && this.dateOfBirth) {
-      const age = this.calculateAge(this.dateOfBirth);
       this.reservationService.addPassenger({ firstName: this.firstName, lastName: this.lastName, dateOfBirth: this.dateOfBirth });
       this.firstName = '';
       this.lastName = '';
       this.dateOfBirth = '';
     }
+  }
+
+  removePassenger(passenger: Passenger){
+    this.reservationService.removePassenger(passenger);
   }
 }
