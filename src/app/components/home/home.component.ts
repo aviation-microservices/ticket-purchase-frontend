@@ -5,6 +5,7 @@ import {RouterOutlet} from '@angular/router';
 import {Flight} from '../../model/flight';
 import {FlightResultsComponent} from '../flight-results/flight-results.component';
 import {FlightDetailsComponent} from '../flight-details/flight-details.component';
+import {FlightService} from '../../service/flight.service';
 
 @Component({
   selector: 'app-home',
@@ -23,38 +24,20 @@ export class HomeComponent {
   flights: Flight[] = [];
   selectedFlight: any = null;
 
+  constructor(private flightService: FlightService) {
+  }
+
   onSearch(criteria: { departureAirport: string; arrivalAirport: string; departureDate: string }) {
     console.log('Search criteria:', criteria);
 
-    this.flights = [
-      {
-        flightId: '1111',
-        departureAirport: criteria.departureAirport,
-        arrivalAirport: criteria.arrivalAirport,
-        departureDate: criteria.departureDate,
-        arrivalDate: criteria.departureDate,
-        adultPrice: 350,
-        childPrice: 300,
-        availableSeats: 100,
-        airplaneId: 'AIR1'
-      },
-      {
-        flightId: '2222',
-        departureAirport: criteria.departureAirport,
-        arrivalAirport: criteria.arrivalAirport,
-        departureDate: criteria.departureDate,
-        arrivalDate: criteria.departureDate,
-        adultPrice: 350,
-        childPrice: 300,
-        availableSeats: 100,
-        airplaneId: 'AIR2'
-      }
-    ];
+    this.flightService.searchFlights(criteria).subscribe(data => {
+      this.flights = data;
+      this.selectedFlight = null;
+    })
   }
 
   onFlightSelect(flight: any){
     console.log(this.selectedFlight);
     this.selectedFlight = flight;
-
   }
 }

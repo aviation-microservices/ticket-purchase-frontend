@@ -24,6 +24,7 @@ export class LoginComponent {
     // todo: api call
     const success = this.auth.logIn(this.email, this.password);
     if (success) {
+      this.error = '';
       this.router.navigate(['/home']);
     } else {
       this.error = 'Invalid email or password';
