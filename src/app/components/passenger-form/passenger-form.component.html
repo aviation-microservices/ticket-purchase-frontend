@@ -1,0 +1,20 @@
+<h5>Add Passenger</h5>
+<div class="mb-3">
+  <input type="text" class="form-control mb-2" placeholder="First Name" [(ngModel)]="firstName" />
+  <input type="text" class="form-control mb-2" placeholder="Last Name" [(ngModel)]="lastName" />
+
+  <label class="form-label">Date of Birth</label>
+  <input type="date" class="form-control mb-2" [(ngModel)]="dateOfBirth" />
+
+  <button class="btn btn-primary" (click)="addPassenger()">Add Passenger</button>
+</div>
+
+@if (reservationService.passengers.length > 0) {
+  <ul class="list-group">
+    @for (p of reservationService.passengers; track p.passengerId) {
+      <li class="list-group-item">
+        {{ p.firstName }} {{ p.lastName }} ({{ calculateAge(p.dateOfBirth) }} years old)
+      </li>
+    }
+  </ul>
+}

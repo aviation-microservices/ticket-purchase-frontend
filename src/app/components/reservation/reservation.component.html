@@ -1,0 +1,14 @@
+<h2>Flight Reservation</h2>
+
+@if (reservationService.selectedFlight) {
+  <p>Flight: {{ reservationService.selectedFlight.flightId }} {{ reservationService.selectedFlight.departureAirport }} -> {{reservationService.selectedFlight.arrivalAirport}}</p>
+
+<!--  <app-seat-selector></app-seat-selector>-->
+  <app-passenger-form></app-passenger-form>
+
+  <button class="btn btn-success mt-3" (click)="confirmReservation()">
+    Confirm Reservation
+  </button>
+} @else {
+  <p>No flight selected. Please choose a flight first.</p>
+}
