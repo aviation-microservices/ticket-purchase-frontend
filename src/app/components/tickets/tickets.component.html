@@ -1,0 +1,23 @@
+<h3>Your Tickets</h3>
+
+@if (tickets.length === 0) {
+  <p>No tickets found.</p>
+} @else {
+  <div class="row">
+    @for (ticket of tickets; track ticket.TicketId) {
+      <div class="col-md-6 mb-3">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Ticket #{{ ticket.TicketId }}</h5>
+            <p class="card-text">
+              <strong>Name:</strong> {{ ticket.FirstName }} {{ ticket.LastName }}<br>
+              <strong>Status:</strong> {{ ticket.Status }}<br>
+              <strong>Seat:</strong> {{ ticket.Seat }}<br>
+              <strong>Flight ID:</strong> {{ ticket.FlightId }}
+            </p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}

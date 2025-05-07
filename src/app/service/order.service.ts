@@ -1,39 +1,67 @@
 import { Injectable } from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {environment} from '../../environments/environment.development';
 
 
 @Injectable({
   providedIn: 'root'
 })
 export class OrderService {
+  orderId: string = '';
   reservation: any = null;
   orderDate: Date = new Date();
   price: number = 0.0;
 
-  constructor() { }
+  constructor(private http: HttpClient) { }
 
-  startOrder(reservation: any){
-    // todo api call
+  startOrder(reservation: any, orderId: string){
+    this.orderId = orderId;
     this.reservation = reservation;
     this.orderDate = new Date();
     this.price = this.calculatePrice();
   }
 
   confirmOrder(){
-    // todo api call
+    this.http.get(`${environment.ordersApi}/${this.orderId}/ConfirmOrder`);
+    this.reset();
   }
 
   cancelOrder(){
-    // todo api call
+    this.http.get(`${environment.ordersApi}/${this.orderId}/Cancel`);
+    this.reset();
   }
 
   calculatePrice(){
-    // todo total price
+    let amount = 0.0;
+    let multiplier = 1.0;
+    for(var p of this.reservation.passengers){
+      multiplier = 1.0;
+      if(this.calculateAge(p.dateOfBirth) < 12) {
+        multiplier = 0.5;
+      }
+      amount += multiplier * this.reservation.flight.adultPrice;
+    }
+    return amount;
+  }
 
-  //   let amount = 0.0;
-  //   for(var p of this.reservation.passengers){
-  //     amount += p.ticketPrice;
-  //   }
-  //   return amount;
-    return 1000.0;
+  calculateAge(dateOfBirth: string): number {
+    const birthDate = new Date(dateOfBirth);
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    if (
+      monthDiff < 0 ||
+      (monthDiff === 0 && today.getDate() < birthDate.getDate())
+    ) {
+      age--;
+    }
+    return age;
+  }
+
+  reset(){
+    this.orderId = '';
+    this.reservation = null;
+    this.orderDate = new Date();
+    this.price = 0.0;
   }
 }

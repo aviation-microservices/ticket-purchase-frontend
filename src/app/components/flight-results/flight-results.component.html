@@ -6,7 +6,7 @@
         <div class="card-body">
           <h5 class="card-title">{{ flight.departureAirport }} → {{ flight.arrivalAirport }}</h5>
           <p class="card-text">
-            <strong>{{ flight.departureDate }}</strong><br>
+            <strong>{{ flight.departureDate | date: 'MMM d, y, HH:mm'}}</strong><br>
             Price: {{ flight.adultPrice }} PLN
           </p>
         </div>

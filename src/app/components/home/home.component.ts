@@ -31,8 +31,10 @@ export class HomeComponent {
     console.log('Search criteria:', criteria);
 
     this.flightService.searchFlights(criteria).subscribe(data => {
+      console.log('test');
       this.flights = data;
       this.selectedFlight = null;
+      console.log(this.flights);
     })
   }
 

@@ -21,13 +21,17 @@ export class LoginComponent {
   }
 
   logIn(){
-    // todo: api call
-    const success = this.auth.logIn(this.email, this.password);
-    if (success) {
-      this.error = '';
-      this.router.navigate(['/home']);
-    } else {
-      this.error = 'Invalid email or password';
-    }
+    this.auth.logIn(this.email, this.password).subscribe({
+      next: (response) => {
+        this.error = '';
+        localStorage.setItem('userId', response.userId);
+        console.log('User id saved:', response.userId);
+        console.log('Logged in successfully', response);
+        this.router.navigate(['/home']);
+      },
+      error: () => {
+        this.error = 'Invalid email or password';
+      }
+    });
   }
 }

@@ -1,43 +1,59 @@
 import { Injectable } from '@angular/core';
-import {of} from 'rxjs';
+import {Observable, of} from 'rxjs';
+import {HttpClient, HttpParams} from '@angular/common/http';
+import {environment} from '../../environments/environment.development';
+import {Flight} from '../model/flight';
 
 @Injectable({
   providedIn: 'root'
 })
 export class FlightService {
 
-  constructor() { }
+  constructor(private http: HttpClient) { }
 
   searchFlights(criteria: {
     departureAirport: string;
     arrivalAirport: string;
     departureDate: string;
-  }){
-    const flights = [
-      {
-        flightId: '1111',
-        departureAirport: criteria.departureAirport,
-        arrivalAirport: criteria.arrivalAirport,
-        departureDate: criteria.departureDate,
-        arrivalDate: criteria.departureDate,
-        adultPrice: 350,
-        childPrice: 300,
-        availableSeats: 100,
-        airplaneId: 'AIR1'
-      },
-      {
-        flightId: '2222',
-        departureAirport: criteria.departureAirport,
-        arrivalAirport: criteria.arrivalAirport,
-        departureDate: criteria.departureDate,
-        arrivalDate: criteria.departureDate,
-        adultPrice: 350,
-        childPrice: 300,
-        availableSeats: 100,
-        airplaneId: 'AIR2'
-      }
-    ];
+  }): Observable<Flight[]>
+  {
+    let params = new HttpParams();
+    if(criteria.departureAirport){
+      params = params.set('from', criteria.departureAirport);
+    }
+    if(criteria.arrivalAirport){
+      params = params.set('to', criteria.arrivalAirport);
+    }
+    if(criteria.departureDate){
+      params = params.set('departureDate', criteria.departureDate);
+    }
+    return this.http.get<Flight[]>(`${environment.flightsApi}/flight`, {params})
 
-    return of(flights);
+    // const flights = [
+    //   {
+    //     flightId: '1111',
+    //     departureAirport: criteria.departureAirport,
+    //     arrivalAirport: criteria.arrivalAirport,
+    //     departureDate: criteria.departureDate,
+    //     arrivalDate: criteria.departureDate,
+    //     adultPrice: 350,
+    //     childPrice: 300,
+    //     availableSeats: 100,
+    //     airplaneId: 'AIR1'
+    //   },
+    //   {
+    //     flightId: '2222',
+    //     departureAirport: criteria.departureAirport,
+    //     arrivalAirport: criteria.arrivalAirport,
+    //     departureDate: criteria.departureDate,
+    //     arrivalDate: criteria.departureDate,
+    //     adultPrice: 350,
+    //     childPrice: 300,
+    //     availableSeats: 100,
+    //     airplaneId: 'AIR2'
+    //   }
+    // ];
+
+    //return of(flights);
   }
 }

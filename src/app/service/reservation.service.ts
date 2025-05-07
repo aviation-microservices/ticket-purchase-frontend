@@ -1,30 +1,51 @@
 import { Injectable } from '@angular/core';
 import { v4 as uuidv4 } from 'uuid';
 import {Passenger} from '../model/passenger';
+import {HttpClient} from '@angular/common/http';
+import {environment} from '../../environments/environment.development';
+import {MakeReservationRequest} from '../model/make-reservation-request';
+import {AddPassengerRequest} from '../model/add-passenger-request';
+import {Observable} from 'rxjs';
+import {FinalizeReservationResponse} from '../finalize-reservation-response';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ReservationService {
+  reservationId: string = '';
   selectedFlight: any = null;
   selectedSeats: string[] = [];
   passengers: Passenger[] = [];
 
-  constructor() { }
+  constructor(private http: HttpClient) { }
 
-  startReservation(flight: any){
+  startReservation(flight: any) {
     this.selectedFlight = flight;
     this.selectedSeats = [];
     this.passengers = [];
-    console.log('Reservation started for flight ', flight.flightId);
+
+    const request: MakeReservationRequest = {
+      ReservationDate: new Date().toISOString(),
+      UserId: localStorage.getItem('user')!,
+      FlightId: this.selectedFlight.flightId
+    };
+
+    this.http.post<string>(`${environment.reservationsApi}Reservation/Make`, request).subscribe({
+      next: (reservationId) => {
+        this.reservationId = reservationId;
+        localStorage.setItem('reservationId', reservationId);
+        console.log(`Reservation ${reservationId} started`);
+      },
+      error: () => {
+        console.log('Failed to start reservation');
+      }
+    });
   }
 
-  assignRandomSeatForPassenger(rows: number = 20, seatsPerRow: string[] = ['A', 'B', 'C', 'D', 'E', 'F']) {
-    const totalPossible = rows * seatsPerRow.length;
-
-    if (this.selectedSeats.length >= totalPossible) {
+  assignRandomSeatForPassenger(rows: number = 20, seatsPerRow: string[] = ['A', 'B', 'C', 'D', 'E', 'F']): string {
+    if (this.selectedFlight.availableSeats <= 0) {
       console.log('Not enough seats available');
-      return;
+      return "";
     }
 
     const generateSeat = () => {
@@ -33,42 +54,48 @@ export class ReservationService {
       return `${row}${seat}`;
     };
 
-    let newSeat: string;
+    let newSeat: string = '';
     do {
       newSeat = generateSeat();
     } while (this.selectedSeats.includes(newSeat));
 
     this.selectedSeats.push(newSeat);
-  }
-
-  addSeat(seat: string) {
-    if (!this.selectedSeats.includes(seat)) {
-      this.selectedSeats.push(seat);
-    }
-  }
-
-  removeSeat(seat: string) {
-    this.selectedSeats = this.selectedSeats.filter(s => s !== seat);
+    return newSeat;
   }
 
   addPassenger(passenger: { firstName: string; lastName: string; dateOfBirth: string }) {
-    const guid = uuidv4();
-    console.log('Passenger ', guid, ' added to reservation');
-    const newPassenger: Passenger = {
-      passengerId: guid,
+    const seat = this.assignRandomSeatForPassenger();
+    const request: AddPassengerRequest = {
+      reservationId: this.reservationId,
       firstName: passenger.firstName,
       lastName: passenger.lastName,
-      dateOfBirth:  passenger.dateOfBirth
-    }
-    // todo: api call
-    this.passengers.push(newPassenger);
-    this.assignRandomSeatForPassenger();
+      dateOfBirth: passenger.dateOfBirth,
+      seat: seat
+    };
+
+    this.http.post<string>(`${environment.reservationsApi}/Passenger/Add`, request).subscribe({
+      next: (response: string) => {
+        const match = response.match(/[0-9a-fA-F-]{36}/); // match GUID
+        const passengerId = match ? match[0] : "";
+        const newPassenger: Passenger = {
+          passengerId: passengerId,
+          firstName: passenger.firstName,
+          lastName: passenger.lastName,
+          dateOfBirth: passenger.dateOfBirth,
+          seat: seat
+        }
+        this.passengers.push(newPassenger);
+      },
+      error: () => {
+        console.log('Failed to add passenger');
+      }
+    });
+
   }
 
-  removePassenger(passenger: { passengerId: string; firstName: string; lastName: string; dateOfBirth: string }){
-    // todo: api call
-    this.passengers = this.passengers.filter(p => p !== passenger);
-    this.selectedSeats.pop();
+  removePassenger(passenger: Passenger){
+    this.passengers = this.passengers.filter(p => p.passengerId !== passenger.passengerId);
+    this.http.delete(`${environment.reservationsApi}/Passenger${this.reservationId},${passenger.passengerId}`);
     console.log('Removed passenger ', passenger.passengerId, 'from reservation')
   }
 
@@ -80,13 +107,12 @@ export class ReservationService {
     };
   }
 
-  confirmReservation(){
-    const guid = uuidv4();
-    // todo: api call
-    console.log('Reservation', guid, ' for flight ',this.selectedFlight.flightId, ' confirmed');
+  finalizeReservation(){
+    return this.http.post<FinalizeReservationResponse>(`${environment.reservationsApi}/Reservation/${this.reservationId}/Finalize`, {});
   }
 
   reset() {
+    this.reservationId = '';
     this.selectedFlight = null;
     this.selectedSeats = [];
     this.passengers = [];

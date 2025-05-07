@@ -21,7 +21,6 @@ export class OrderComponent {
   }
 
   confirmOrder(){
-    // todo api call
     alert('Your order has been confirmed');
     this.orderService.confirmOrder();
     this.reservationService.reset();

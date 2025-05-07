@@ -21,12 +21,23 @@ export class ReservationComponent {
   ) {
   }
 
-  confirmReservation(){
-    const reservation = this.reservationService.getReservation();
-    this.reservationService.confirmReservation();
-    console.log('Reservation ', reservation, ' confirmed');
-    this.orderService.startOrder(this.reservationService.getReservation());
-    this.router.navigate(['/order']);
-    this.reservationService.reset();
+  finalizeReservation(){
+    this.reservationService.finalizeReservation().subscribe({
+      next: (response) => {
+        console.log('Reservation ', response.reservationId, ' confirmed');
+        this.orderService.startOrder(this.reservationService.getReservation(), response.orderId);
+        this.router.navigate(['/order']);
+        this.reservationService.reset();
+      },
+      error: (err) =>{
+        if(err.status === 404){
+          console.log('Reservation not found');
+        } else{
+          console.log('Failed to finalize reservation', err);
+        }
+        this.router.navigate(['/home']);
+        this.reservationService.reset();
+      }
+    });
   }
 }

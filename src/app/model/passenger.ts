@@ -3,4 +3,5 @@ export interface Passenger {
   firstName: string;
   lastName: string;
   dateOfBirth: string;
+  seat: string;
 }
