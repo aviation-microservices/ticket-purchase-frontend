@@ -4,6 +4,7 @@ import {LoginComponent} from './components/login/login.component';
 import {ReservationComponent} from './components/reservation/reservation.component';
 import {OrderComponent} from './components/order/order.component';
 import {TicketsComponent} from './components/tickets/tickets.component';
+import {authGuard} from './guard/auth.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -11,6 +12,6 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'reservation', component: ReservationComponent},
   { path: 'order', component: OrderComponent },
-  { path: 'tickets', component: TicketsComponent },
+  { path: 'tickets', component: TicketsComponent, canActivate: [authGuard] },
   { path: '**', redirectTo: 'home' }
 ];
