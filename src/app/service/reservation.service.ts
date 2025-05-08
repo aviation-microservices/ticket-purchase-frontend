@@ -30,7 +30,7 @@ export class ReservationService {
       FlightId: this.selectedFlight.flightId
     };
 
-    this.http.post<string>(`${environment.reservationsApi}Reservation/Make`, request).subscribe({
+    this.http.post<string>(`${environment.reservationsApi}/Reservation/Make`, request).subscribe({
       next: (reservationId) => {
         this.reservationId = reservationId;
         localStorage.setItem('reservationId', reservationId);
