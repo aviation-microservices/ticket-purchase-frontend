@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {NavbarComponent} from '../navbar/navbar.component';
 import {SearchbarComponent} from '../searchbar/searchbar.component';
 import {RouterOutlet} from '@angular/router';
@@ -20,11 +20,26 @@ import {FlightService} from '../../service/flight.service';
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit {
   flights: Flight[] = [];
   selectedFlight: any = null;
 
   constructor(private flightService: FlightService) {
+  }
+
+  ngOnInit(){
+    this.loadAllFlights();
+  }
+
+  loadAllFlights(): void {
+    this.flightService.searchFlights({
+      departureAirport: '',
+      arrivalAirport: '',
+      departureDate: ''
+    }).subscribe({
+      next: (data) => this.flights = data,
+      error: (err) => console.log('Failed to load flights', err)
+    })
   }
 
   onSearch(criteria: { departureAirport: string; arrivalAirport: string; departureDate: string }) {

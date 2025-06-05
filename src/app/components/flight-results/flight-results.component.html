@@ -1,6 +1,6 @@
 @if (flights.length > 0) {
 <div class="row">
-  @for (flight of flights; track flight.flightId) {
+  @for (flight of flights; track flight.id) {
     <div class="col-md-6 mb-3">
       <div class="card shadow-sm" (click)="onSelect(flight)" style="cursor: pointer;">
         <div class="card-body">

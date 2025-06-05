@@ -31,8 +31,10 @@ export class ReservationComponent {
       },
       error: (err) =>{
         if(err.status === 404){
+          alert('Reservation not found');
           console.log('Reservation not found');
         } else{
+          alert('Failed to finalize reservation');
           console.log('Failed to finalize reservation', err);
         }
         this.router.navigate(['/home']);

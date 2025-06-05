@@ -26,10 +26,10 @@ export class ReservationService {
 
     const request: MakeReservationRequest = {
       ReservationDate: new Date().toISOString(),
-      UserId: localStorage.getItem('user')!,
-      FlightId: this.selectedFlight.flightId
+      UserId: localStorage.getItem('userId')!,
+      FlightId: this.selectedFlight.id
     };
-
+    console.log(request);
     this.http.post<string>(`${environment.reservationsApi}/Reservation/Make`, request).subscribe({
       next: (reservationId) => {
         this.reservationId = reservationId;

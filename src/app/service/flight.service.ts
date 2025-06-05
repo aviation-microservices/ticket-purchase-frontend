@@ -27,8 +27,8 @@ export class FlightService {
     if(criteria.departureDate){
       params = params.set('departureDate', criteria.departureDate);
     }
-    return this.http.get<Flight[]>(`${environment.flightsApi}/flight`, {params})
 
+    return this.http.get<Flight[]>(`${environment.flightsApi}/flight`, {params})
     // const flights = [
     //   {
     //     flightId: '1111',
