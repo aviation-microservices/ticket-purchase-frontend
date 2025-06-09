@@ -1,3 +1,18 @@
-<app-searchbar (search)="onSearch($event)"></app-searchbar>
+<app-searchbar (search)="onSearch($event, 1)"></app-searchbar>
 <app-flight-results [flights]="flights" (selectFlight)="onFlightSelect($event)"></app-flight-results>
+@if (totalPages > 1){
+  <nav class="mt-3">
+    <ul class="pagination justify-content-center">
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <button class="page-link" (click)="onSearch(criteria, currentPage - 1)">Previous</button>
+      </li>
+      <li class="page-item disabled">
+        <span class="page-link">Page {{ currentPage }} of {{ totalPages }}</span>
+      </li>
+      <li class="page-item" [class.disabled]="currentPage === totalPages">
+        <button class="page-link" (click)="onSearch(criteria, currentPage + 1)">Next</button>
+      </li>
+    </ul>
+  </nav>
+}
 <app-flight-details [flight]="selectedFlight"></app-flight-details>

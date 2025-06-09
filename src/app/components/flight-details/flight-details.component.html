@@ -6,11 +6,11 @@
     <div class="card-body">
       <p><strong>From:</strong> {{ flight.departureAirport }}</p>
       <p><strong>To:</strong> {{ flight.arrivalAirport }}</p>
-      <p><strong>Departure:</strong> {{ flight.departureDate | date:'MMM d, y, HH:mm' }}</p>
-      <p><strong>Arrival:</strong> {{ flight.arrivalDate | date:'MMM d, y, HH:mm' }}</p>
+      <p><strong>Departure:</strong> {{ flight.departureDate | date:'MMM d, y' }}</p>
+      <p><strong>Arrival:</strong> {{ flight.arrivalDate | date:'MMM d, y' }}</p>
       <p><strong>Price:</strong> {{ flight.adultPrice }} PLN</p>
-      <p><strong>Price for children under 12:</strong> {{ 0.5 * flight.adultPrice }} PLN</p>
-      <p><strong>Available seats:</strong> {{ flight.availableSeats }}</p>
+      <p><strong>Price for children under 12:</strong> {{ Math.floor(0.5 * flight.adultPrice) }} PLN</p>
+      <p><strong>Passengers:</strong> {{ flight.passengers }}</p>
       <div class="form-group col-md-2 d-flex align-items-end">
         <button class="btn btn-primary w-100" (click)="goToReservation(flight)">Select</button>
       </div>

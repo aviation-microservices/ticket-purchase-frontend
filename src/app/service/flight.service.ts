@@ -3,6 +3,7 @@ import {Observable, of} from 'rxjs';
 import {HttpClient, HttpParams} from '@angular/common/http';
 import {environment} from '../../environments/environment.development';
 import {Flight} from '../model/flight';
+import {SearchCriteria} from '../model/search-criteria';
 
 @Injectable({
   providedIn: 'root'
@@ -11,11 +12,7 @@ export class FlightService {
 
   constructor(private http: HttpClient) { }
 
-  searchFlights(criteria: {
-    departureAirport: string;
-    arrivalAirport: string;
-    departureDate: string;
-  }): Observable<Flight[]>
+  searchFlights(criteria: SearchCriteria, page: number = 1): Observable<Flight[]>
   {
     let params = new HttpParams();
     if(criteria.departureAirport){
@@ -26,6 +23,9 @@ export class FlightService {
     }
     if(criteria.departureDate){
       params = params.set('departureDate', criteria.departureDate);
+    }
+    if(page){
+      params = params.set('page', page.toString());
     }
 
     return this.http.get<Flight[]>(`${environment.flightsApi}/flight`, {params})

@@ -6,14 +6,13 @@ import {Flight} from '../../model/flight';
 import {FlightResultsComponent} from '../flight-results/flight-results.component';
 import {FlightDetailsComponent} from '../flight-details/flight-details.component';
 import {FlightService} from '../../service/flight.service';
+import {SearchCriteria} from '../../model/search-criteria';
 
 @Component({
   selector: 'app-home',
   standalone: true,
   imports: [
-    NavbarComponent,
     SearchbarComponent,
-    RouterOutlet,
     FlightResultsComponent,
     FlightDetailsComponent
   ],
@@ -23,33 +22,57 @@ import {FlightService} from '../../service/flight.service';
 export class HomeComponent implements OnInit {
   flights: Flight[] = [];
   selectedFlight: any = null;
+  currentPage: number = 1;
+  totalPages: number = 25;
+  criteria: SearchCriteria;
 
   constructor(private flightService: FlightService) {
+    this.criteria = {
+      departureAirport: '',
+      arrivalAirport: '',
+      departureDate: ''};
   }
 
   ngOnInit(){
+    this.criteria = {
+      departureAirport: '',
+      arrivalAirport: '',
+      departureDate: ''};
     this.loadAllFlights();
   }
 
-  loadAllFlights(): void {
+  loadAllFlights(page: number = 1): void {
+    this.currentPage = page;
     this.flightService.searchFlights({
       departureAirport: '',
       arrivalAirport: '',
-      departureDate: ''
-    }).subscribe({
-      next: (data) => this.flights = data,
-      error: (err) => console.log('Failed to load flights', err)
+      departureDate: ''},
+      page
+    ).subscribe({
+      next: (data) => {
+          this.flights = data;
+          this.selectedFlight = null;
+        },
+      error: (err) => {
+        console.log('Failed to load flights', err);
+        this.selectedFlight = null;
+      }
     })
   }
 
-  onSearch(criteria: { departureAirport: string; arrivalAirport: string; departureDate: string }) {
+  onSearch(criteria: SearchCriteria, page: number) {
     console.log('Search criteria:', criteria);
+    this.criteria = criteria;
 
-    this.flightService.searchFlights(criteria).subscribe(data => {
-      console.log('test');
+    if (page >= this.totalPages){
+      return;
+    }
+
+    this.currentPage = page;
+    this.flightService.searchFlights( criteria, page).subscribe(data => {
+      console.log(data);
       this.flights = data;
       this.selectedFlight = null;
-      console.log(this.flights);
     })
   }
 

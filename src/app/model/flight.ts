@@ -6,6 +6,6 @@ export interface Flight {
   arrivalDate: string;
   adultPrice: number;
   childPrice: number;
-  availableSeats: number;
+  passengers: number;
   airplaneId: string;
 }

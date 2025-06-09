@@ -6,7 +6,7 @@ import {environment} from '../../environments/environment.development';
 import {MakeReservationRequest} from '../model/make-reservation-request';
 import {AddPassengerRequest} from '../model/add-passenger-request';
 import {Observable} from 'rxjs';
-import {FinalizeReservationResponse} from '../finalize-reservation-response';
+import {FinalizeReservationResponse} from '../model/finalize-reservation-response';
 
 @Injectable({
   providedIn: 'root'

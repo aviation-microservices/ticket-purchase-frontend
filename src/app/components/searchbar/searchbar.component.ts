@@ -22,15 +22,11 @@ export class SearchbarComponent {
   }>();
 
   searchFlights() {
-    if(this.departureAirport && this.arrivalAirport && this.departureDate){
-      console.log(`Searching flights from ${this.departureAirport} to ${this.arrivalAirport} on ${this.departureDate}`);
-      this.search.emit({
-        departureAirport: this.departureAirport,
-        arrivalAirport: this.arrivalAirport,
-        departureDate: this.departureDate
-      });
-    } else {
-      alert('Please fill all the fields.');
-    }
+    console.log(`Searching flights from ${this.departureAirport} to ${this.arrivalAirport} on ${this.departureDate}`);
+    this.search.emit({
+      departureAirport: this.departureAirport,
+      arrivalAirport: this.arrivalAirport,
+      departureDate: this.departureDate
+    });
   }
 }
