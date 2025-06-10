@@ -3,6 +3,12 @@
     <div class="card-header">
       <h5><strong>Flight</strong> - {{ flight.id }}</h5>
     </div>
+    @if (isDeleted) {
+      <div class="alert alert-danger" role="alert">
+        This flight has been cancelled.
+      </div>
+    }
+    @if (!isDeleted){
     <div class="card-body">
       <p><strong>From:</strong> {{ flight.departureAirport }}</p>
       <p><strong>To:</strong> {{ flight.arrivalAirport }}</p>
@@ -15,5 +21,6 @@
         <button class="btn btn-primary w-100" (click)="goToReservation(flight)">Select</button>
       </div>
     </div>
+    }
   </div>
 }

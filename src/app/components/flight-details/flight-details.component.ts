@@ -19,6 +19,7 @@ export class FlightDetailsComponent implements OnChanges, OnDestroy {
   @Input() flight?: Flight;
   private sub: Subscription | undefined;
   private lastUpdate: any;
+  isDeleted: boolean = false;
 
   constructor(
     private reservationService: ReservationService,
@@ -28,10 +29,19 @@ export class FlightDetailsComponent implements OnChanges, OnDestroy {
 
   ngOnChanges() {
     if (this.flight?.id && !this.sub) {
+      console.log('Started SSE stream');
       this.sub = this.flightEventsService.listenToFlightUpdates(this.flight.id)
         .subscribe(data => {
-          this.lastUpdate = data;
-          console.log('Flight update:', data);
+          if(data && data.Passengers !== undefined) {
+            if (data.IsDeleted) {
+              this.isDeleted = true;
+              return;
+            }
+
+            this.lastUpdate = data;
+            this.flight!.passengers = data.Passengers;
+            console.log('Flight update:', data);
+          }
         });
     }
   }
