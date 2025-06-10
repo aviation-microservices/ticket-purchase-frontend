@@ -15,6 +15,9 @@
     <li class="nav-item">
       <a class="nav-link" [routerLink]="['/preferences']" routerLinkActive="active">Customer Preferences</a>
     </li>
+    <li class="nav-item">
+      <a class="nav-link" [routerLink]="['/recent-changes']" routerLinkActive="active">Recent Changes</a>
+    </li>
     @if(!isLoggedIn()){
       <li class="nav-item">
         <a class="nav-link" [routerLink]="['/login']" routerLinkActive="active">Log in</a>

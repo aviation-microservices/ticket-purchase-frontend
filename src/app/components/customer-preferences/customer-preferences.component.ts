@@ -15,7 +15,6 @@ import {DatePipe} from '@angular/common';
   styleUrl: './customer-preferences.component.css'
 })
 export class CustomerPreferencesComponent implements OnInit, OnDestroy {
-  topPopularityData: TopPopularityData | null = null;
   range = 5;
   loading = false;
   error: string | null = null;
@@ -23,7 +22,6 @@ export class CustomerPreferencesComponent implements OnInit, OnDestroy {
   topArrivalAirport: any[] = [];
   topDepartureAirport: any[] = [];
   topWeeks: any[] = [];
-  testcount: number = 0;
 
   constructor(private topPopularityService: TopPopularityService, private flightEventsService: FlightEventsService, private zone: NgZone) {
   }
@@ -34,7 +32,7 @@ export class CustomerPreferencesComponent implements OnInit, OnDestroy {
     this.sub = this.flightEventsService.listenToCustomerPreferences()
       .subscribe(data => {
         this.zone.run(() => {
-          this.topArrivalAirport = data.TopArrivalAirport.map((group: any[]) => {
+          this.topArrivalAirport = structuredClone(data.TopArrivalAirport.map((group: any[]) => {
             const airport = group[0]?.ArrivalAirport;
             const avgPopularity = group.reduce((acc, cur) => acc + cur.Popularity, 0) / group.length;
             return {
@@ -42,26 +40,25 @@ export class CustomerPreferencesComponent implements OnInit, OnDestroy {
               avgPopularity: Math.round(avgPopularity * 100) / 100,
               count: group.length
             };
-          });
-          console.log(data?.TopArrivalAirport);
-          this.topDepartureAirport = data.TopDepartureAirport.map((group: any[]) => {
+          }));
+
+          this.topDepartureAirport = structuredClone(data.TopDepartureAirport.map((group: any[]) => {
             const airport = group[0]?.DepartureAirport;
             const avgPopularity = group.reduce((acc, cur) => acc + cur.Popularity, 0) / group.length;
-            this.testcount = group.length;
             return {
               airport,
               avgPopularity: Math.round(avgPopularity * 100) / 100,
               count: group.length
             };
-          });
-          console.log(data?.TopDepartureAirport);
+          }));
 
           this.topWeeks = data?.Week || [];
           console.log(this.topWeeks);
           this.loading = false;
 
-          //this.testcount = this.topDepartureAirport[0].count;
         });
+        console.log(data?.TopArrivalAirport);
+        console.log(data?.TopDepartureAirport);
       });
   }
 
@@ -74,6 +71,5 @@ export class CustomerPreferencesComponent implements OnInit, OnDestroy {
       this.sub.unsubscribe();
       this.sub = undefined;
     }
-    //this.isConnected = false;
   }
 }

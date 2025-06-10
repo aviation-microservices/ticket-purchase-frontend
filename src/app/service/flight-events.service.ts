@@ -63,4 +63,24 @@ export class FlightEventsService {
       };
     })
   }
+
+  getRecentChanges(): Observable<{ StreamId: string, Type: string }> {
+    const url = `${environment.flightsApi}/flight/streams/LastChange`;
+    const eventSource = new EventSource(url);
+
+    return new Observable(subscriber => {
+      eventSource.onmessage = event => {
+        this.zone.run(() => {
+          const data = JSON.parse(event.data);
+          subscriber.next(data);
+        });
+      };
+
+      eventSource.onerror = error => {
+        console.error('SSE error:', error);
+        this.zone.run(() => subscriber.error(error));
+      };
+    });
+  }
+
 }
