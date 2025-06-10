@@ -28,18 +28,40 @@ export class FlightDetailsComponent implements OnChanges, OnDestroy {
   }
 
   ngOnChanges() {
+    this.isDeleted = false;
     if (this.flight?.id && !this.sub) {
       console.log('Started SSE stream');
       this.sub = this.flightEventsService.listenToFlightUpdates(this.flight.id)
         .subscribe(data => {
-          if(data && data.Passengers !== undefined) {
-            if (data.IsDeleted) {
+          if(data) {
+            this.lastUpdate = data;
+
+            if (data.IsDeleted !== undefined && data.IsDeleted === true) {
+              console.log('Test');
               this.isDeleted = true;
               return;
             }
-
-            this.lastUpdate = data;
-            this.flight!.passengers = data.Passengers;
+            if(data.AdultPrice){
+              this.flight!.adultPrice = data.AdultPrice;
+            }
+            if(data.Airplane){
+              this.flight!.airplaneId = data.Airplane;
+            }
+            if(data.ArrivalAirport){
+              this.flight!.arrivalAirport = data.ArrivalAirport;
+            }
+            if(data.ArrivalDate){
+              this.flight!.arrivalDate = data.ArrivalDate;
+            }
+            if(data.DepartureAirport){
+              this.flight!.departureAirport = data.DepartureAirport;
+            }
+            if(data.DepartureDate){
+              this.flight!.departureDate = data.DepartureDate;
+            }
+            if(data.Passengers !== undefined) {
+              this.flight!.passengers = data.Passengers;
+            }
             console.log('Flight update:', data);
           }
         });
