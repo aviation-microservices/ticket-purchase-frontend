@@ -8,6 +8,11 @@
         This flight has been cancelled.
       </div>
     }
+    @if (ticketPurchased) {
+      <div class="alert alert-info" role="alert">
+        Someone just purchased a ticket for this flight!
+      </div>
+    }
     @if (!isDeleted){
     <div class="card-body">
       <p><strong>From:</strong> {{ flight.departureAirport }}</p>

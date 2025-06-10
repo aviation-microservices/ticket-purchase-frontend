@@ -16,10 +16,12 @@ import {Subscription} from 'rxjs';
   styleUrl: './flight-details.component.css'
 })
 export class FlightDetailsComponent implements OnChanges, OnDestroy {
+  protected readonly Math = Math;
   @Input() flight?: Flight;
   private sub: Subscription | undefined;
   private lastUpdate: any;
   isDeleted: boolean = false;
+  ticketPurchased: boolean = false;
 
   constructor(
     private reservationService: ReservationService,
@@ -29,6 +31,7 @@ export class FlightDetailsComponent implements OnChanges, OnDestroy {
 
   ngOnChanges() {
     this.isDeleted = false;
+    this.ticketPurchased = false;
     if (this.flight?.id && !this.sub) {
       console.log('Started SSE stream');
       this.sub = this.flightEventsService.listenToFlightUpdates(this.flight.id)
@@ -60,6 +63,9 @@ export class FlightDetailsComponent implements OnChanges, OnDestroy {
               this.flight!.departureDate = data.DepartureDate;
             }
             if(data.Passengers !== undefined) {
+              if (this.flight!.passengers < data.Passengers) {
+                this.ticketPurchased = true;
+              }
               this.flight!.passengers = data.Passengers;
             }
             console.log('Flight update:', data);
@@ -77,6 +83,4 @@ export class FlightDetailsComponent implements OnChanges, OnDestroy {
   ngOnDestroy() {
     this.sub?.unsubscribe();
   }
-
-  protected readonly Math = Math;
 }
