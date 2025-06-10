@@ -10,7 +10,7 @@ export class FlightEventsService {
 
   listenToFlightUpdates(flightId: string): Observable<any>{
     const eventSource: EventSource = new EventSource(`${environment.flightsApi}/flight/streams/${flightId}`);
-    console.log('EventSource created');
+    console.log('Flight updates EventSource created');
     return new Observable(subscriber => {
       eventSource.onmessage = (event) => {
         this.zone.run(() => {
@@ -29,11 +29,38 @@ export class FlightEventsService {
         eventSource.close();
       };
 
-
       return () => {
         console.log('Closing EventSource');
         eventSource.close()
       };
     });
+  }
+
+  listenToCustomerPreferences(): Observable<any> {
+    const eventSource: EventSource = new EventSource(`${environment.flightsApi}/flight/streams/toppopularity`);
+    console.log('Customer preferences EventSource created');
+    return new Observable(subscriber => {
+      eventSource.onmessage = (event) => {
+        this.zone.run(() => {
+          try {
+            const data = JSON.parse(event.data);
+            subscriber.next(data);
+          } catch (err) {
+            console.error('Failed to parse event data', err);
+          }
+        })
+      }
+
+      eventSource.onerror = (error) => {
+        console.error('EventSource failed:', error);
+        this.zone.run(() => subscriber.error(error));
+        eventSource.close();
+      };
+
+      return () => {
+        console.log('Closing EventSource');
+        eventSource.close()
+      };
+    })
   }
 }
