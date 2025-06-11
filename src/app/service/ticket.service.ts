@@ -1,31 +1,18 @@
 import { Injectable } from '@angular/core';
 import {Ticket} from '../model/ticket';
+import {HttpClient} from '@angular/common/http';
+import {environment} from '../../environments/environment.development';
+import {Observable} from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TicketService {
 
-  constructor() { }
+  constructor(private http: HttpClient) { }
 
-  getUserTickets(): Ticket[] {
-    return [
-      // {
-      //   TicketId: 'TCK-12345',
-      //   Status: 'Confirmed',
-      //   FirstName: 'John',
-      //   LastName: 'Doe',
-      //   Seat: 12,
-      //   FlightId: 'FL123'
-      // },
-      // {
-      //   TicketId: 'TCK-67890',
-      //   Status: 'Confirmed',
-      //   FirstName: 'Jane',
-      //   LastName: 'Doe',
-      //   Seat: 7,
-      //   FlightId: 'FL456'
-      // }
-    ];
+  getUserTickets(): Observable<Ticket[]> {
+    const userId = localStorage.getItem('userId');
+    return this.http.get<Ticket[]>(`${environment.ticketsApi}/ticket/${userId}`);
   }
 }

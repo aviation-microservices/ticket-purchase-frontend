@@ -23,6 +23,7 @@ export class OrderService {
 
   confirmOrder(){
     this.http.get(`${environment.ordersApi}/${this.orderId}/ConfirmOrder`);
+    console.log(`Order ${this.orderId} confirmed`);
     this.reset();
   }
 

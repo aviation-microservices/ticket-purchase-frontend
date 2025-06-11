@@ -17,6 +17,7 @@ export class FlightService {
   {
     let params = new HttpParams()
       .set('page', page.toString());
+
     if(criteria.departureAirport){
       params = params.set('from', criteria.departureAirport);
     }

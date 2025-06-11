@@ -1,38 +1,45 @@
 <h3>Review and Confirm Your Order</h3>
 
-@if(orderService.reservation){<div>
-  <h5>Flight Info</h5>
-  <ul class="list-group mb-3">
-    <li class="list-group-item"><strong>Flight ID:</strong> {{ orderService.reservation.flight.flightId }}</li>
-    <li class="list-group-item"><strong>From:</strong> {{ orderService.reservation.flight.departureAirport }}</li>
-    <li class="list-group-item"><strong>To:</strong> {{ orderService.reservation.flight.arrivalAirport }}</li>
-    <li class="list-group-item"><strong>Departure:</strong> {{ orderService.reservation.flight.departureDate }}</li>
-    <li class="list-group-item"><strong>Arrival:</strong> {{ orderService.reservation.flight.arrivalDate }}</li>
-  </ul>
-
-  <h5>Passengers</h5>
-  <ul class="list-group mb-3">
-    @for (p of orderService.reservation.passengers; track p.passengerId) {
-      <li class="list-group-item">{{ p.firstName }} {{ p.lastName }}</li>
-    }
-  </ul>
-
-  <h5>Seats</h5>
-  <ul class="list-group mb-3">
-    @for (s of orderService.reservation.seats; track s) {
-      <li class="list-group-item">{{ s }}</li>
-    }
-  </ul>
-  <h6>Total price <strong>{{orderService.price}} PLN</strong></h6>
-
-
-  <div class="d-flex gap-2">
-    <button class="btn btn-success" (click)="confirmOrder()">Confirm & Purchase</button>
-    <button class="btn btn-outline-danger" (click)="cancelOrder()">Cancel</button>
+@if(orderConfirmed){
+  <div class="alert alert-info" role="alert">
+    Your order has been confirmed!
   </div>
-</div>
 }
 
-@if (!orderService.reservation) {
+@if(orderService.reservation){
+  <div>
+    <h5>Flight Information</h5>
+    <ul class="list-group mb-3">
+      <li class="list-group-item"><strong>Flight ID:</strong> {{ orderService.reservation.flight.flightId }}</li>
+      <li class="list-group-item"><strong>From:</strong> {{ orderService.reservation.flight.departureAirport }}</li>
+      <li class="list-group-item"><strong>To:</strong> {{ orderService.reservation.flight.arrivalAirport }}</li>
+      <li class="list-group-item"><strong>Departure:</strong> {{ orderService.reservation.flight.departureDate | date:'MMM d, y'}}</li>
+      <li class="list-group-item"><strong>Arrival:</strong> {{ orderService.reservation.flight.arrivalDate | date:'MMM d, y'}}</li>
+    </ul>
+
+    <h5>Passengers</h5>
+    <ul class="list-group mb-3">
+      @for (p of orderService.reservation.passengers; track p.passengerId) {
+        <li class="list-group-item">{{ p.firstName }} {{ p.lastName }}</li>
+      }
+    </ul>
+
+    <h5>Seats</h5>
+    <ul class="list-group mb-3">
+      @for (s of orderService.reservation.seats; track s) {
+        <li class="list-group-item">{{ s }}</li>
+      }
+    </ul>
+    <h6>Total price <strong>{{orderService.price}} PLN</strong></h6>
+
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-success" (click)="confirmOrder()">Confirm & Purchase</button>
+      <button class="btn btn-outline-danger" (click)="cancelOrder()">Cancel</button>
+    </div>
+  </div>
+}
+
+@if (!orderService.reservation && !orderConfirmed) {
   <div class="alert alert-warning mt-4">No reservation found. Please start a reservation first.</div>
 }

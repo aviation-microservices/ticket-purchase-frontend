@@ -16,6 +16,9 @@ export class TicketsComponent implements OnInit{
   }
 
   ngOnInit(){
-    this.tickets = this.ticketService.getUserTickets();
+    this.ticketService.getUserTickets().subscribe({
+      next: data => this.tickets = data,
+      error: err => console.error(err)
+    });
   }
 }
