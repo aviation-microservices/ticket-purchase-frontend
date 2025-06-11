@@ -4,6 +4,7 @@ import {HttpClient, HttpParams} from '@angular/common/http';
 import {environment} from '../../environments/environment.development';
 import {Flight} from '../model/flight';
 import {SearchCriteria} from '../model/search-criteria';
+import {GetFlightsResponse} from '../model/get-flights-response';
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +13,7 @@ export class FlightService {
 
   constructor(private http: HttpClient) { }
 
-  searchFlights(criteria: SearchCriteria, page: number = 1): Observable<Flight[]>
+  searchFlights(criteria: SearchCriteria, page: number = 1): Observable<GetFlightsResponse>
   {
     let params = new HttpParams();
     if(criteria.departureAirport){
@@ -28,32 +29,6 @@ export class FlightService {
       params = params.set('page', page.toString());
     }
 
-    return this.http.get<Flight[]>(`${environment.flightsApi}/flight`, {params})
-    // const flights = [
-    //   {
-    //     flightId: '1111',
-    //     departureAirport: criteria.departureAirport,
-    //     arrivalAirport: criteria.arrivalAirport,
-    //     departureDate: criteria.departureDate,
-    //     arrivalDate: criteria.departureDate,
-    //     adultPrice: 350,
-    //     childPrice: 300,
-    //     availableSeats: 100,
-    //     airplaneId: 'AIR1'
-    //   },
-    //   {
-    //     flightId: '2222',
-    //     departureAirport: criteria.departureAirport,
-    //     arrivalAirport: criteria.arrivalAirport,
-    //     departureDate: criteria.departureDate,
-    //     arrivalDate: criteria.departureDate,
-    //     adultPrice: 350,
-    //     childPrice: 300,
-    //     availableSeats: 100,
-    //     airplaneId: 'AIR2'
-    //   }
-    // ];
-
-    //return of(flights);
+    return this.http.get<GetFlightsResponse>(`${environment.flightsApi}/flight`, {params})
   }
 }

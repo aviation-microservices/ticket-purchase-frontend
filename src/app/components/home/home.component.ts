@@ -23,7 +23,7 @@ export class HomeComponent implements OnInit {
   flights: Flight[] = [];
   selectedFlight: any = null;
   currentPage: number = 1;
-  totalPages: number = 25;
+  totalPages: number = 1;
   criteria: SearchCriteria;
 
   constructor(private flightService: FlightService) {
@@ -50,9 +50,11 @@ export class HomeComponent implements OnInit {
       page
     ).subscribe({
       next: (data) => {
-          this.flights = data;
-          this.selectedFlight = null;
-        },
+        this.currentPage = data.currentPage;
+        this.totalPages = data.maxPage;
+        this.flights = data.flights;
+        this.selectedFlight = null;
+      },
       error: (err) => {
         console.log('Failed to load flights', err);
         this.selectedFlight = null;
@@ -71,7 +73,9 @@ export class HomeComponent implements OnInit {
     this.currentPage = page;
     this.flightService.searchFlights( criteria, page).subscribe(data => {
       console.log(data);
-      this.flights = data;
+      this.currentPage = data.currentPage;
+      this.totalPages = data.maxPage;
+      this.flights = data.flights;
       this.selectedFlight = null;
     })
   }
