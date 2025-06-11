@@ -15,7 +15,8 @@ export class FlightService {
 
   searchFlights(criteria: SearchCriteria, page: number = 1): Observable<GetFlightsResponse>
   {
-    let params = new HttpParams();
+    let params = new HttpParams()
+      .set('page', page.toString());
     if(criteria.departureAirport){
       params = params.set('from', criteria.departureAirport);
     }
@@ -24,9 +25,6 @@ export class FlightService {
     }
     if(criteria.departureDate){
       params = params.set('departureDate', criteria.departureDate);
-    }
-    if(page){
-      params = params.set('page', page.toString());
     }
 
     return this.http.get<GetFlightsResponse>(`${environment.flightsApi}/flight`, {params})
